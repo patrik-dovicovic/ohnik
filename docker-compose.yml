@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ohnik
+      POSTGRES_USER: ohnik
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Nastav POSTGRES_PASSWORD v .env}
+    volumes:
+      - ohnik-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ohnik -d ohnik"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # Databáza nemá žiadny port von, je dostupná len pre appku vo vnútornej sieti.
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://ohnik:${POSTGRES_PASSWORD}@db:5432/ohnik
+      PORT: 3000
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+      INVITE_CODE: ${INVITE_CODE:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+    # Len na localhost: von to púšťa nginx na hoste.
+    ports:
+      - "127.0.0.1:${APP_PORT:-8087}:3000"
+
+volumes:
+  ohnik-db:
