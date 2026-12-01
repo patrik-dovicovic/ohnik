@@ -112,7 +112,7 @@ input.input:focus { border-color: var(--ember); }
 .auth h1 { text-align: center; font-size: 34px; margin: 0; letter-spacing: -.03em; }
 .auth .tag { text-align: center; color: var(--muted); margin: 4px 0 26px; }
 .auth form { max-width: 380px; width: 100%; margin: 0 auto; }
-.seg { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin: 0 auto 20px; max-width: 380px; }
+.seg { display: flex; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin: 0 auto 20px; max-width: 380px; }
 .seg button { flex: 1; border: 0; background: transparent; padding: 9px; border-radius: 999px; color: var(--muted); font-weight: 600; }
 .seg button.on { background: var(--surface-2); color: var(--text); }
 
